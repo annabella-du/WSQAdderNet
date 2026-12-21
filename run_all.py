@@ -1,6 +1,7 @@
 import argparse
 import csv
 import os
+import torch
 from adder import adder2d
 from plots import plot_accuracy, plot_distributions
 from quantization import quantize_model, set_bits
@@ -40,7 +41,8 @@ def main():
 
             q_model = quantize_model(model, model_type, calib_loader=train_loader)
             set_bits(q_model, 32)
-            diff = (model(test_images) - q_model(test_images)).abs().max().item()
+            with torch.no_grad():
+                diff = (model(test_images) - q_model(test_images)).abs().max().item()
             print(f'{model_type}: max logit difference at 32 bits = {diff:.2e}')
 
             for bits in BITS:

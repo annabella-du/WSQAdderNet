@@ -4,3 +4,5 @@ models/
 build/
 *.egg-info/
 __pycache__/
+runs/
+*.pth
